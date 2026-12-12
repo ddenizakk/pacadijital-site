@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paca Dijital | Web sitesi, sosyal medya, video ve e-ticaret</title>
+<meta name="description" content="Paca Dijital: işletmeler için uygun fiyatlı web sitesi, sosyal medya yönetimi, tanıtım videosu ve e-ticaret çözümleri. Hepsi tek ekipten.">
+<meta property="og:title" content="Paca Dijital">
+<meta property="og:description" content="Web sitesi, sosyal medya, tanıtım videosu ve e-ticaret. Hepsi tek ekipten, uygun fiyatla.">
+<meta property="og:url" content="https://pacadijital.com/">
+<meta name="theme-color" content="#2b2118">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c8613d'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23fff7ec'%3Ep%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --cream:#fff7ec; --sand:#f3e6d3; --ink:#2b2118; --muted:#6f5f50;
+    --terra:#c8613d; --terra-dark:#a84d2d; --line:#e6d6c0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  header{position:sticky;top:0;background:rgba(255,247,236,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:22px;letter-spacing:-.5px}
+  .logo small{font-weight:600;font-size:13px;color:var(--muted);letter-spacing:.5px;text-transform:uppercase}
+  .nav ul{display:flex;gap:28px;list-style:none}
+  .nav ul a{text-decoration:none;color:var(--muted);font-weight:600;font-size:15px}
+  .nav ul a:hover{color:var(--ink)}
+  .btn{display:inline-block;background:var(--terra);color:#fff;text-decoration:none;font-weight:700;padding:13px 24px;border-radius:999px;transition:background .2s}
+  .btn:hover{background:var(--terra-dark)}
+  .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+  .btn.ghost:hover{background:var(--ink);color:var(--cream)}
+
+  .hero{padding:96px 0 80px}
+  .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center}
+  .eyebrow{display:inline-block;background:var(--sand);color:var(--terra-dark);font-weight:700;font-size:13px;padding:6px 14px;border-radius:999px;letter-spacing:.4px;text-transform:uppercase}
+  h1{font-size:clamp(36px,5.4vw,60px);line-height:1.08;letter-spacing:-1.5px;margin:20px 0}
+  h1 em{font-style:normal;color:var(--terra)}
+  .lead{font-size:19px;color:var(--muted);max-width:560px}
+  .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+  .mascot{background:var(--sand);border-radius:32px;aspect-ratio:1;display:flex;align-items:center;justify-content:center}
+  .mascot svg{width:78%;height:auto}
+
+  section{padding:80px 0}
+  .sec-head{max-width:640px;margin-bottom:44px}
+  h2{font-size:clamp(28px,3.6vw,40px);letter-spacing:-1px;line-height:1.15;margin-bottom:12px}
+  .sec-head p{color:var(--muted);font-size:17px}
+
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:32px;scroll-margin-top:90px}
+  .tag{font-weight:800;font-size:14px;letter-spacing:.3px;color:var(--terra)}
+  .tag span{color:var(--ink)}
+  .card h3{font-size:22px;margin:8px 0 10px;letter-spacing:-.4px}
+  .card p{color:var(--muted)}
+  .card ul{margin-top:16px;padding-left:20px;color:var(--ink)}
+  .card li{margin:6px 0}
+
+  .why{background:var(--ink);color:var(--cream);border-radius:32px;padding:64px 48px}
+  .why h2{color:var(--cream)}
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:36px}
+  .why-grid h3{font-size:19px;margin-bottom:8px;color:#ffd9c2}
+  .why-grid p{color:#d9c9b6}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+  .step{border-top:3px solid var(--terra);padding-top:20px}
+  .step::before{counter-increment:s;content:"0" counter(s);font-weight:800;color:var(--terra);font-size:15px}
+  .step h3{font-size:20px;margin:6px 0 8px}
+  .step p{color:var(--muted)}
+
+  .contact{text-align:center;background:var(--sand);border-radius:32px;padding:72px 32px}
+  .contact p{color:var(--muted);font-size:18px;max-width:560px;margin:0 auto 28px}
+  .contact .links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+  footer{padding:40px 0;color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  @media (max-width:820px){
+    .nav ul{display:none}
+    .hero{padding:56px 0 48px}
+    .hero-grid,.cards,.why-grid,.steps{grid-template-columns:1fr}
+    .mascot{max-width:280px;margin:0 auto}
+    .why{padding:44px 28px}
+    section{padding:56px 0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#">paca <small>dijital</small></a>
+    <ul>
+      <li><a href="#hizmetler">Hizmetler</a></li>
+      <li><a href="#nasil">Nasıl çalışırız</a></li>
+      <li><a href="#iletisim">İletişim</a></li>
+    </ul>
+    <a class="btn" href="mailto:info@pacadijital.com?subject=Teklif%20talebi">Teklif alın</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Web · Sosyal medya · Video · E-ticaret</span>
+        <h1>İşletmenizi internette <em>profesyonelce</em> büyütüyoruz.</h1>
+        <p class="lead">Web sitenizden sosyal medyanıza, tanıtım videonuzdan online satışınıza kadar tüm dijital işlerinizi tek ekipten, uygun fiyatla yürütüyoruz.</p>
+        <div class="cta">
+          <a class="btn" href="mailto:info@pacadijital.com?subject=Teklif%20talebi">Ücretsiz teklif alın</a>
+          <a class="btn ghost" href="#hizmetler">Hizmetleri inceleyin</a>
+        </div>
+      </div>
+      <div class="mascot" aria-hidden="true">
+        <!-- Paca maskotu: sade alpaka -->
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="100" cy="176" rx="58" ry="8" fill="#e2cfb4"/>
+          <path d="M62 120c0-26 17-40 38-40s38 14 38 40v36c0 8-6 14-14 14H76c-8 0-14-6-14-14z" fill="#fffaf2" stroke="#2b2118" stroke-width="4"/>
+          <path d="M78 96V52c0-14 10-24 22-24s22 10 22 24v44" fill="#fffaf2" stroke="#2b2118" stroke-width="4"/>
+          <circle cx="86" cy="34" r="12" fill="#fffaf2" stroke="#2b2118" stroke-width="4"/>
+          <circle cx="100" cy="28" r="13" fill="#fffaf2" stroke="#2b2118" stroke-width="4"/>
+          <circle cx="114" cy="34" r="12" fill="#fffaf2" stroke="#2b2118" stroke-width="4"/>
+          <path d="M80 30l-8-14 14 6M120 30l8-14-14 6" fill="#fffaf2" stroke="#2b2118" stroke-width="4" stroke-linejoin="round"/>
+          <circle cx="90" cy="58" r="4" fill="#2b2118"/>
+          <circle cx="110" cy="58" r="4" fill="#2b2118"/>
+          <ellipse cx="100" cy="74" rx="12" ry="9" fill="#f3e6d3" stroke="#2b2118" stroke-width="3"/>
+          <path d="M96 76q4 4 8 0" fill="none" stroke="#2b2118" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="82" cy="68" r="5" fill="#c8613d" opacity=".35"/>
+          <circle cx="118" cy="68" r="5" fill="#c8613d" opacity=".35"/>
+          <path d="M70 112q30 14 60 0" fill="none" stroke="#c8613d" stroke-width="8" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <section id="hizmetler">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Tek ekip, dört hizmet</h2>
+        <p>İhtiyacınız olan hizmeti seçin ya da hepsini birlikte planlayalım. Her işte aynı ekiple, tek muhatapla çalışırsınız.</p>
+      </div>
+      <div class="cards">
+        <article class="card" id="web">
+          <div class="tag">paca <span>web</span></div>
+          <h3>Web sitesi ve yazılım</h3>
+          <p>İşletmenizi doğru anlatan, hızlı ve güven veren siteler.</p>
+          <ul>
+            <li>Telefonda kusursuz görünen, hızlı açılan tasarım</li>
+            <li>Türkçe ve İngilizce, istenirse daha fazla dil</li>
+            <li>WhatsApp ve online rezervasyon bağlantısı</li>
+            <li>Google'da bulunabilirlik için temel ayarlar</li>
+          </ul>
+        </article>
+        <article class="card" id="sosyal-medya">
+          <div class="tag">paca <span>social</span></div>
+          <h3>Sosyal medya yönetimi</h3>
+          <p>Düzenli, markanıza yakışan ve müşteri getiren paylaşımlar.</p>
+          <ul>
+            <li>Aylık içerik planı ve paylaşım takvimi</li>
+            <li>Gönderi, hikâye ve reels tasarımı</li>
+            <li>Profil düzenleme ve hesap kurulumu</li>
+            <li>Reklam kurulumu ve aylık rapor</li>
+          </ul>
+        </article>
+        <article class="card" id="video">
+          <div class="tag">paca <span>video</span></div>
+          <h3>Tanıtım videoları</h3>
+          <p>Fotoğraflarınızdan dikkat çeken, paylaşıma hazır kısa videolar.</p>
+          <ul>
+            <li>Reels ve TikTok için dikey format</li>
+            <li>Yazı, müzik ve seslendirme</li>
+            <li>Türkçe ve İngilizce sürüm</li>
+            <li>Emlak ilanları ve işletme tanıtımları</li>
+          </ul>
+        </article>
+        <article class="card" id="e-ticaret">
+          <div class="tag">paca <span>shop</span></div>
+          <h3>E-ticaret</h3>
+          <p>Ürünlerinizi internette satmaya başlamanız için uçtan uca kurulum.</p>
+          <ul>
+            <li>Online mağaza kurulumu</li>
+            <li>Ürün sayfaları ve görseller</li>
+            <li>Ödeme ve kargo entegrasyonu</li>
+            <li>Pazaryeri mağazası açılışı</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="why">
+        <h2>Neden Paca?</h2>
+        <div class="why-grid">
+          <div>
+            <h3>Uygun fiyat</h3>
+            <p>Küçük ve orta ölçekli işletmelerin bütçesine uygun, net paketler. Sürpriz ücret yok.</p>
+          </div>
+          <div>
+            <h3>Tek muhatap</h3>
+            <p>Siteniz, sosyal medyanız ve videolarınız aynı ekipte. Her şey birbiriyle uyumlu.</p>
+          </div>
+          <div>
+            <h3>Hızlı dönüş</h3>
+            <p>Sorularınıza aynı gün dönüyor, işinizi planlanan tarihte teslim ediyoruz.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="nasil">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Nasıl çalışırız</h2>
+        <p>Karmaşık süreçler yok. Üç adımda başlıyoruz.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>Tanışalım</h3>
+          <p>İşletmenizi ve hedefinizi dinliyoruz. Kısa bir görüşme yeterli.</p>
+        </div>
+        <div class="step">
+          <h3>Teklif ve plan</h3>
+          <p>Size özel, net fiyatlı bir teklif ve teslim tarihi hazırlıyoruz.</p>
+        </div>
+        <div class="step">
+          <h3>Hazırlayıp teslim edelim</h3>
+          <p>Onayınızla işi tamamlıyor, yayına alıyor ve kullanımını anlatıyoruz.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="iletisim">
+    <div class="wrap">
+      <div class="contact">
+        <h2>Projenizi konuşalım</h2>
+        <p>Ne istediğinizi kısaca yazın, size ücretsiz bir teklifle dönelim.</p>
+        <div class="links">
+          <a class="btn" href="mailto:info@pacadijital.com?subject=Teklif%20talebi">info@pacadijital.com</a>
+          <a class="btn ghost" href="https://www.instagram.com/paca.social/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Paca Dijital</span>
+    <span>Web · Sosyal medya · Video · E-ticaret</span>
+  </div>
+</footer>
+
+</body>
+</html>

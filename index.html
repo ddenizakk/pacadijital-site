@@ -9,6 +9,7 @@
 <meta property="og:description" content="Web sitesi, sosyal medya, tanıtım videosu ve e-ticaret. Hepsi tek ekipten, uygun fiyatla.">
 <meta property="og:url" content="https://pacadijital.com/">
 <meta name="theme-color" content="#2b2118">
+<meta property="og:image" content="https://pacadijital.com/img/og.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c8613d'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23fff7ec'%3Ep%3C/text%3E%3C/svg%3E">
 <style>
   :root{
@@ -40,8 +41,8 @@
   h1 em{font-style:normal;color:var(--terra)}
   .lead{font-size:19px;color:var(--muted);max-width:560px}
   .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
-  .mascot{background:var(--sand);border-radius:32px;aspect-ratio:1;display:flex;align-items:center;justify-content:center}
-  .mascot svg{width:78%;height:auto}
+  .mascot{background:#f5e6d3;border-radius:32px;aspect-ratio:1;overflow:hidden}
+  .mascot img{display:block;width:100%;height:100%;object-fit:cover}
 
   section{padding:80px 0}
   .sec-head{max-width:640px;margin-bottom:44px}
@@ -112,24 +113,11 @@
           <a class="btn ghost" href="#hizmetler">Hizmetleri inceleyin</a>
         </div>
       </div>
-      <div class="mascot" aria-hidden="true">
-        <!-- Paca maskotu: sade alpaka -->
-        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-          <ellipse cx="100" cy="176" rx="58" ry="8" fill="#e2cfb4"/>
-          <path d="M62 120c0-26 17-40 38-40s38 14 38 40v36c0 8-6 14-14 14H76c-8 0-14-6-14-14z" fill="#fffaf2" stroke="#2b2118" stroke-width="4"/>
-          <path d="M78 96V52c0-14 10-24 22-24s22 10 22 24v44" fill="#fffaf2" stroke="#2b2118" stroke-width="4"/>
-          <circle cx="86" cy="34" r="12" fill="#fffaf2" stroke="#2b2118" stroke-width="4"/>
-          <circle cx="100" cy="28" r="13" fill="#fffaf2" stroke="#2b2118" stroke-width="4"/>
-          <circle cx="114" cy="34" r="12" fill="#fffaf2" stroke="#2b2118" stroke-width="4"/>
-          <path d="M80 30l-8-14 14 6M120 30l8-14-14 6" fill="#fffaf2" stroke="#2b2118" stroke-width="4" stroke-linejoin="round"/>
-          <circle cx="90" cy="58" r="4" fill="#2b2118"/>
-          <circle cx="110" cy="58" r="4" fill="#2b2118"/>
-          <ellipse cx="100" cy="74" rx="12" ry="9" fill="#f3e6d3" stroke="#2b2118" stroke-width="3"/>
-          <path d="M96 76q4 4 8 0" fill="none" stroke="#2b2118" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="82" cy="68" r="5" fill="#c8613d" opacity=".35"/>
-          <circle cx="118" cy="68" r="5" fill="#c8613d" opacity=".35"/>
-          <path d="M70 112q30 14 60 0" fill="none" stroke="#c8613d" stroke-width="8" stroke-linecap="round"/>
-        </svg>
+      <div class="mascot">
+        <picture>
+          <source srcset="img/maskot.webp" type="image/webp">
+          <img src="img/maskot.jpg" width="900" height="900" alt="Paca Dijital maskotu: gözlüklü ve fularlı alpaka">
+        </picture>
       </div>
     </div>
   </div>

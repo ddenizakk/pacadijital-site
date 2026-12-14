@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mavi Koy Sahil Oteli | Örnek otel sitesi - Paca Dijital</title>
+<meta name="description" content="Paca Dijital örnek otel sitesi tasarımı. Mavi Koy Sahil Oteli hayali bir işletmedir.">
+<meta name="robots" content="noindex">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  a{color:inherit}
+  img{display:block;max-width:100%}
+  .demo{background:#2b2118;color:#fff7ec;font:14px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;text-align:center;padding:9px 16px;position:relative;z-index:30}
+  .demo a{color:#ffd9c2;font-weight:700}
+  .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#2b2118;color:#fff7ec;padding:14px 20px;border-radius:14px;width:max-content;max-width:min(92vw,520px);font:15px/1.5 "Segoe UI",system-ui,sans-serif;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40;text-align:center}
+  .toast.show{opacity:1}
+  .fab{position:fixed;right:20px;bottom:20px;z-index:30;background:#25d366;color:#fff;border-radius:999px;padding:14px 18px;display:flex;gap:8px;align-items:center;font-weight:700;text-decoration:none;box-shadow:0 12px 30px -10px rgba(0,0,0,.45);font-family:"Segoe UI",system-ui,sans-serif}
+  label,input,select{min-width:0}
+  @media (max-width:880px){.fab span{display:none}}
+
+  :root{--sand:#f5f0e8;--blue:#0e5a9c;--navy:#0b2540;--sky:#eaf3fb;--ink:#0b2540;--muted:#5a6d80;--line:#d9e5ef;
+        --sans:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif}
+  body{font-family:var(--sans);background:#fff;color:var(--ink);line-height:1.65}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  header{position:sticky;top:0;z-index:20;margin-bottom:-78px;color:#fff;transition:background .25s,color .25s,box-shadow .25s}
+  header.solid{background:rgba(255,255,255,.97);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:78px;gap:16px}
+  .logo{text-decoration:none;font-weight:300;font-size:26px;letter-spacing:6px;text-transform:uppercase;line-height:1}
+  .logo small{display:block;font-size:10px;letter-spacing:4px;font-weight:700;opacity:.85;margin-top:5px}
+  .nav ul{display:flex;gap:30px;list-style:none}
+  .nav ul a{text-decoration:none;font-size:14px;font-weight:600;letter-spacing:.5px}
+  .right{display:flex;align-items:center;gap:10px}
+  .lang{background:transparent;border:1px solid currentColor;color:inherit;border-radius:999px;padding:6px 12px;font-weight:700;font-size:12px;cursor:pointer;font-family:inherit}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:12px;border:0;cursor:pointer;font-size:15px;font-family:inherit;white-space:nowrap}
+  .btn:hover{background:#0b4b84}
+  .btn.ghost{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.6);backdrop-filter:blur(4px)}
+  .hero{position:relative;min-height:min(100vh,920px);display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;background:#0b2540 url(img/hero.jpg) center/cover no-repeat;padding-top:120px;padding-bottom:180px}
+  .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,37,64,.6),rgba(11,37,64,.42) 45%,rgba(11,37,64,.68))}
+  .hero h1,.hero p,.kicker{text-shadow:0 2px 18px rgba(4,20,38,.45)}
+  .hero .wrap{position:relative}
+  .kicker{font-size:13px;letter-spacing:6px;text-transform:uppercase;font-weight:700;display:block}
+  .hero h1{font-weight:200;font-size:clamp(54px,9vw,124px);line-height:1;letter-spacing:-1px;margin:14px 0 18px}
+  .hero p{font-size:clamp(17px,2vw,21px);max-width:600px;margin:0 auto 32px;opacity:.96}
+  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .barsec{position:relative;z-index:5;margin-top:-110px;padding:0;scroll-margin-top:90px}
+  .bar{background:#fff;border-radius:24px;box-shadow:0 30px 60px -28px rgba(11,37,64,.5);padding:24px 24px 22px}
+  .bar-title{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;font-weight:700}
+  .bar-title span:last-child{color:var(--muted);font-weight:400;font-size:14px}
+  form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.3fr) auto;gap:12px;align-items:end}
+  label{display:flex;flex-direction:column;gap:6px;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+  input,select{font:inherit;font-size:16px;letter-spacing:0;text-transform:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:var(--sky);width:100%}
+  form .btn{height:48px}
+  section{padding:100px 0;scroll-margin-top:78px}
+  .center{text-align:center;max-width:740px;margin:0 auto}
+  .label{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--blue);font-weight:700;display:block}
+  h2{font-weight:300;font-size:clamp(34px,4.6vw,56px);line-height:1.1;letter-spacing:-.5px;margin:10px 0 16px}
+  .lead{color:var(--muted);font-size:18px}
+  .feats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px}
+  .feat{text-align:center;padding:30px 16px;border-radius:20px;background:var(--sky);color:var(--blue)}
+  .feat svg{margin:0 auto 12px;display:block}
+  .feat span{font-weight:600;color:var(--ink)}
+  .rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:52px}
+  .room{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:3/4;color:#fff;display:flex;align-items:flex-end;text-decoration:none}
+  .room img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+  .room:hover img{transform:scale(1.05)}
+  .room::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 38%,rgba(11,37,64,.88))}
+  .room-body{position:relative;z-index:2;padding:26px;width:100%}
+  .room h3{font-weight:400;font-size:27px;line-height:1.15}
+  .room p{opacity:.88;font-size:15px;margin:6px 0 16px}
+  .chip{display:inline-flex;gap:6px;align-items:baseline;background:rgba(255,255,255,.18);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 14px;font-size:14px}
+  .chip b{font-size:18px}
+  .sand{background:var(--sand)}
+  .exp{display:grid;grid-template-columns:1fr 1fr;border-radius:28px;overflow:hidden;background:#fff;margin-top:28px}
+  .exp:first-of-type{margin-top:52px}
+  .exp img{width:100%;height:100%;object-fit:cover;min-height:360px}
+  .exp:nth-of-type(even) img{order:2}
+  .exp .txt{padding:56px;display:flex;flex-direction:column;justify-content:center}
+  .exp .num{font-size:14px;font-weight:700;color:var(--blue);letter-spacing:3px}
+  .exp h3{font-weight:300;font-size:36px;line-height:1.1;margin:10px 0 14px}
+  .exp p{color:var(--muted);font-size:17px}
+  .bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:230px;gap:14px;margin-top:52px}
+  .bento img{width:100%;height:100%;object-fit:cover;border-radius:20px}
+  .bento img:first-child{grid-column:span 2;grid-row:span 2}
+  .slider{max-width:780px;margin:36px auto 0;text-align:center}
+  .slide{display:none}
+  .slide.on{display:block;animation:fade .6s}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .slide blockquote{font-weight:300;font-size:clamp(22px,2.8vw,30px);line-height:1.45;margin-top:14px}
+  .slide figcaption{margin-top:18px;color:var(--muted);font-weight:600}
+  .stars{color:#f0a92e;letter-spacing:3px;font-size:18px}
+  .stars i{color:var(--line);font-style:normal}
+  .dots{display:flex;gap:6px;justify-content:center;margin-top:26px}
+  .dots button{width:30px;height:30px;border:0;background:none;cursor:pointer;padding:10px;display:flex;align-items:center;justify-content:center}
+  .dots button::before{content:"";display:block;width:10px;height:10px;border-radius:999px;background:var(--line);transition:width .3s,background .3s}
+  .dots button.on::before{width:26px;background:var(--blue)}
+  .dots button.on{width:46px}
+  .locbox{position:relative;border-radius:28px;overflow:hidden;min-height:440px;display:flex;align-items:center;
+      background:repeating-linear-gradient(170deg,transparent 0 26px,rgba(14,90,156,.08) 26px 28px),linear-gradient(100deg,#cfe6f7 0 48%,var(--sand) 48%)}
+  .pin{position:absolute;left:52%;top:46%;width:46px;height:46px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--blue);box-shadow:0 0 0 12px rgba(14,90,156,.15)}
+  .map-note{position:absolute;right:24px;bottom:18px;color:var(--muted);font-size:13px;font-weight:600;max-width:60%;text-align:right}
+  .card{position:relative;background:#fff;border-radius:22px;padding:34px;margin:32px;max-width:420px;box-shadow:0 24px 50px -28px rgba(11,37,64,.5)}
+  .card h2{font-size:34px}
+  .contact{list-style:none;display:grid;gap:14px;font-size:17px;margin-top:10px}
+  .contact b{display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--blue)}
+  footer{background:var(--navy);color:#c9d9ea;padding:48px 0 100px;font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+  footer .logo{color:#fff;font-size:20px}
+  @media (max-width:880px){
+    .nav{height:68px}
+    header{margin-bottom:-68px}
+    .nav ul,.right .btn{display:none}
+    .logo{font-size:21px;letter-spacing:5px}
+    .hero{min-height:86vh;padding-top:100px;padding-bottom:150px}
+    .barsec{margin-top:-96px}
+    .bar{padding:20px 18px}
+    form{grid-template-columns:repeat(2,minmax(0,1fr))}
+    form .full,form .full-m{grid-column:1/-1}
+    section{padding:68px 0}
+    .feats{grid-template-columns:1fr 1fr;gap:12px;margin-top:36px}
+    .feat{padding:22px 12px}
+    .rooms{grid-template-columns:1fr;margin-top:36px}
+    .room{aspect-ratio:4/5}
+    .exp{grid-template-columns:1fr}
+    .exp:nth-of-type(even) img{order:0}
+    .exp img{min-height:0;aspect-ratio:16/10}
+    .exp .txt{padding:28px 24px 32px}
+    .exp h3{font-size:30px}
+    .bento{grid-template-columns:1fr 1fr;grid-auto-rows:150px;gap:10px;margin-top:36px}
+    .locbox{display:block;min-height:0;padding-top:230px}
+    .pin{left:50%;top:90px}
+    .map-note{top:150px;bottom:auto;left:24px;right:24px;max-width:none;text-align:center}
+    .card{margin:0 16px 16px;padding:26px 22px;max-width:none}
+  }
+</style>
+</head>
+<body>
+<div class="demo" data-en="This is a sample design by Paca Dijital. The hotel is fictional.">Bu sayfa Paca Dijital'in örnek tasarımıdır. Otel hayalidir. <a href="/otel/">Otel paketlerine dön →</a></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#">Mavi Koy<small data-en="Beach Hotel">Sahil Oteli</small></a>
+    <ul>
+      <li><a href="#odalar"><span data-en="Rooms">Odalar</span></a></li>
+      <li><a href="#deneyim"><span data-en="Experience">Deneyim</span></a></li>
+      <li><a href="#galeri"><span data-en="Gallery">Galeri</span></a></li>
+      <li><a href="#konum"><span data-en="Location">Konum</span></a></li>
+    </ul>
+    <div class="right">
+      <button class="lang" type="button" id="lang" aria-label="Dil / Language">EN</button>
+      <a class="btn" href="#rezervasyon"><span data-en="Book now">Rezervasyon</span></a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <span class="kicker" data-en="Beach Hotel · Aegean">Sahil Oteli · Ege</span>
+      <h1>Mavi Koy</h1>
+      <p data-en="Twenty steps to the sea, in the calmest bay of the Aegean.">Denize yirmi adım, Ege&#x27;nin en sakin koyunda.</p>
+      <div class="cta">
+        <a class="btn" href="#rezervasyon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg> <span data-en="Book via WhatsApp">WhatsApp ile rezervasyon</span></a>
+        <a class="btn ghost" href="#odalar"><span data-en="See rooms">Odaları görün</span></a>
+      </div>
+    </div>
+  </div>
+
+  <section id="rezervasyon" class="barsec">
+    <div class="wrap">
+      <div class="bar">
+        <div class="bar-title"><span data-en="Book direct, best price">Doğrudan rezervasyon, en iyi fiyat</span><span data-en="No middleman, no extra fees.">Aracı yok, ek ücret yok.</span></div>
+        <form id="f">
+          <label><span data-en="Check-in">Giriş</span><input type="date" required></label>
+          <label><span data-en="Check-out">Çıkış</span><input type="date" required></label>
+          <label><span data-en="Guests">Misafir</span><select><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+          <label><span data-en="Room">Oda</span><select><option>Bahçe Oda</option><option>Deniz Manzaralı Oda</option><option>Balkonlu Suit</option></select></label>
+          <label class="full-m"><span data-en="Your name">Adınız</span><input type="text" required></label>
+          <button class="btn full" type="submit"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg> <span data-en="Check availability">Müsaitlik sor</span></button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="center">
+        <span class="label" data-en="Welcome">Hoş geldiniz</span>
+        <h2 data-en="Twenty steps to the sea, in the calmest bay of the Aegean.">Denize yirmi adım, Ege&#x27;nin en sakin koyunda.</h2>
+        <p class="lead" data-en="With 18 whitewashed rooms, our own beach and a sea-facing pool, summer slows down here. Breakfast facing the sea, sunbeds at noon, sunsets in the evening.">Beyaz badanalı 18 odamız, kendi plajımız ve denize bakan havuzumuzla yaz burada yavaşlar. Sabah denize karşı kahvaltı, öğlen şezlong, akşam gün batımı.</p>
+      </div>
+      <div class="feats">
+        <div class="feat"><svg viewBox="0 0 32 32" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16a12 12 0 0 1 24 0z"/><path d="M16 16v9a3 3 0 0 1-6 0"/></svg><span data-en="Private beach &amp; sunbeds">Özel plaj ve şezlong</span></div>
+        <div class="feat"><svg viewBox="0 0 32 32" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11c3-3 5-3 8 0s5 3 8 0 5-3 8 0"/><path d="M3 18c3-3 5-3 8 0s5 3 8 0 5-3 8 0"/><path d="M3 25c3-3 5-3 8 0s5 3 8 0 5-3 8 0"/></svg><span data-en="Sea-facing pool">Denize bakan havuz</span></div>
+        <div class="feat"><svg viewBox="0 0 32 32" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h17v7a7 7 0 0 1-7 7h-3a7 7 0 0 1-7-7z"/><path d="M23 14h2.5a3 3 0 0 1 0 6H23"/><path d="M11 4c0 2 2 2 2 4M16 4c0 2 2 2 2 4"/></svg><span data-en="Breakfast facing the sea">Denize karşı kahvaltı</span></div>
+        <div class="feat"><svg viewBox="0 0 32 32" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a19 19 0 0 1 26 0"/><path d="M8 17a12 12 0 0 1 16 0"/><path d="M13 22a5 5 0 0 1 6 0"/><circle cx="16" cy="26" r="1"/></svg><span data-en="Free parking &amp; Wi-Fi">Ücretsiz otopark ve Wi-Fi</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="odalar" class="sand">
+    <div class="wrap">
+      <div class="center">
+        <span class="label" data-en="Stay">Konaklama</span>
+        <h2 data-en="Our rooms">Odalarımız</h2>
+        <p class="lead" data-en="All white, airy and a few steps from the sea.">Hepsi beyaz, ferah ve denize birkaç adım.</p>
+      </div>
+      <div class="rooms">
+        <a class="room" href="#rezervasyon">
+          <img src="img/oda1.jpg" alt="Bahçe Oda" loading="lazy">
+          <div class="room-body">
+            <h3 data-en="Garden Room">Bahçe Oda</h3>
+            <p data-en="Bright and quiet on the garden floor, for 2.">Bahçe katında, ferah ve sakin, 2 kişilik.</p>
+            <span class="chip"><b>3.200 TL</b><span data-en="/ night">/ gece</span></span>
+          </div>
+        </a>
+        <a class="room" href="#rezervasyon">
+          <img src="img/oda2.jpg" alt="Deniz Manzaralı Oda" loading="lazy">
+          <div class="room-body">
+            <h3 data-en="Sea View Room">Deniz Manzaralı Oda</h3>
+            <p data-en="Full sea view from the balcony, for 2.">Balkondan tam deniz manzarası, 2 kişilik.</p>
+            <span class="chip"><b>4.300 TL</b><span data-en="/ night">/ gece</span></span>
+          </div>
+        </a>
+        <a class="room" href="#rezervasyon">
+          <img src="img/oda3.jpg" alt="Balkonlu Suit" loading="lazy">
+          <div class="room-body">
+            <h3 data-en="Balcony Suite">Balkonlu Suit</h3>
+            <p data-en="Large balcony and lounge, for 2-3.">Geniş balkon ve oturma alanı, 2-3 kişilik.</p>
+            <span class="chip"><b>5.600 TL</b><span data-en="/ night">/ gece</span></span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="deneyim">
+    <div class="wrap">
+      <div class="center">
+        <span class="label" data-en="Experience">Deneyim</span>
+        <h2 data-en="How the days go by here">Günler burada böyle geçer</h2>
+      </div>
+      <div class="exp">
+        <img src="img/plaj.jpg" alt="Kendi plajımız" loading="lazy">
+        <div class="txt">
+          <span class="num">01</span>
+          <h3 data-en="Our own beach">Kendi plajımız</h3>
+          <p data-en="Sunbeds and umbrellas are free for guests. Early in the morning, the bay is almost all yours.">Şezlong ve şemsiye misafirlerimize ücretsiz. Sabahın erken saatlerinde koy neredeyse sizin.</p>
+        </div>
+      </div>
+      <div class="exp">
+        <img src="img/havuz.jpg" alt="Denize bakan havuz" loading="lazy">
+        <div class="txt">
+          <span class="num">02</span>
+          <h3 data-en="Sea-facing pool">Denize bakan havuz</h3>
+          <p data-en="Cool off all day; watch the sunset by the pool in the evening.">Gün boyu serinleyin; akşamları havuz başında gün batımını izleyin.</p>
+        </div>
+      </div>
+      <div class="exp">
+        <img src="img/kahvalti.jpg" alt="Denize karşı kahvaltı" loading="lazy">
+        <div class="txt">
+          <span class="num">03</span>
+          <h3 data-en="Breakfast facing the sea">Denize karşı kahvaltı</h3>
+          <p data-en="Cheese, olives and jams from local producers. Fresh tea and a deep blue view.">Yerel üreticilerden peynir, zeytin ve reçeller. Çayınız demli, manzaranız masmavi.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="galeri" class="sand">
+    <div class="wrap">
+      <div class="center">
+        <span class="label" data-en="Gallery">Galeri</span>
+        <h2 data-en="Moments from the bay">Koydan kareler</h2>
+      </div>
+      <div class="bento">
+        <img src="img/sahil.jpg" alt="Sahil" loading="lazy">
+        <img src="img/gunbatimi.jpg" alt="Gün batımında plaj" loading="lazy">
+        <img src="img/oda2.jpg" alt="Oda" loading="lazy">
+        <img src="img/havuz.jpg" alt="Havuz" loading="lazy">
+        <img src="img/oda3.jpg" alt="Oda" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section id="yorumlar">
+    <div class="wrap">
+      <div class="center">
+        <span class="label" data-en="Reviews">Yorumlar</span>
+        <h2 data-en="★ 4.9 / 5 guest rating">★ 4,9 / 5 misafir puanı</h2>
+      </div>
+      <div class="slider">
+        <figure class="slide on">
+          <span class="stars" aria-label="5/5">★★★★★</span>
+          <blockquote><span data-en="Right on the sea: two steps from our room to the beach. The breakfast view is unforgettable.">Denize sıfır; odadan çıkıp iki adımda plajdaydık. Kahvaltı manzarası unutulmaz.</span></blockquote>
+          <figcaption>E*** Ş. · İzmir</figcaption>
+        </figure>
+        <figure class="slide">
+          <span class="stars" aria-label="5/5">★★★★★</span>
+          <blockquote><span data-en="Very clean, calm and the staff were so friendly. Sunset from the pool was stunning.">Çok temiz, sakin ve personel çok güler yüzlü. Havuzdan gün batımı muhteşemdi.</span></blockquote>
+          <figcaption>T*** R. · Münih / Munich</figcaption>
+        </figure>
+        <figure class="slide">
+          <span class="stars" aria-label="5/5">★★★★★</span>
+          <blockquote><span data-en="Ideal if you want to escape crowded resorts. We will be back next summer.">Kalabalık otellerden kaçmak isteyenler için ideal. Gelecek yaz yine buradayız.</span></blockquote>
+          <figcaption>C*** &amp; D*** A. · İstanbul</figcaption>
+        </figure>
+        <div class="dots"><button type="button" class="on" aria-label="1"></button><button type="button" class="" aria-label="2"></button><button type="button" class="" aria-label="3"></button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="konum">
+    <div class="wrap">
+      <div class="locbox">
+        <div class="pin"></div>
+        <span class="map-note"><span data-en="On the real site, Google Maps appears here.">Gerçek sitede burada Google Haritalar görünür.</span></span>
+        <div class="card">
+          <span class="label" data-en="Location &amp; contact">Konum ve iletişim</span>
+          <h2 data-en="Get in touch">Bize ulaşın</h2>
+          <ul class="contact">
+            <li><b><span data-en="Address">Adres</span></b><span data-en="Ornek Bay, Coast Road No: 18">Örnek Koyu, Sahil Yolu No: 18</span></li>
+          <li><b><span data-en="Phone / WhatsApp">Telefon / WhatsApp</span></b>+90 5XX XXX XX XX</li>
+          <li><b><span data-en="Email">E-posta</span></b>info@mavikoy-ornek.com</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="logo">Mavi Koy</span>
+    <span>© 2026 Mavi Koy Sahil Oteli</span>
+    <span><span data-en="Design:">Tasarım:</span> <a href="/otel/">Paca Dijital</a></span>
+  </div>
+</footer>
+<a class="fab" href="#rezervasyon" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span>WhatsApp</span></a>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+  var en=false, btn=document.getElementById('lang');
+  var els=[].slice.call(document.querySelectorAll('[data-en]'));
+  els.forEach(function(el){el.setAttribute('data-tr',el.innerHTML);});
+  btn.addEventListener('click',function(){
+    en=!en; document.documentElement.lang=en?'en':'tr'; btn.textContent=en?'TR':'EN';
+    els.forEach(function(el){ if(en) el.textContent=el.getAttribute('data-en'); else el.innerHTML=el.getAttribute('data-tr'); });
+  });
+  function toast(){
+    var m=en?'This is a sample design. On the real site, this form opens WhatsApp with the dates filled in.':'Bu bir örnek tasarım. Gerçek sitede bu form, tarihler yazılı olarak WhatsApp\'ı açar.';
+    var t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); setTimeout(function(){t.classList.remove('show');},4200);
+  }
+  document.getElementById('f').addEventListener('submit',function(ev){ev.preventDefault();toast();});
+  var hd=document.querySelector('header');
+  function sc(){hd.classList.toggle('solid',window.scrollY>40);}
+  window.addEventListener('scroll',sc,{passive:true}); sc();
+  var sl=[].slice.call(document.querySelectorAll('.slide')), ds=[].slice.call(document.querySelectorAll('.dots button')), k=0, tm;
+  function go(i){k=i;sl.forEach(function(s,j){s.classList.toggle('on',j===i);});ds.forEach(function(d,j){d.classList.toggle('on',j===i);});}
+  function auto(){clearInterval(tm);tm=setInterval(function(){go((k+1)%sl.length);},6000);}
+  ds.forEach(function(d,j){d.addEventListener('click',function(){go(j);auto();});}); auto();
+})();
+</script>
+</body>
+</html>
